@@ -1,0 +1,39 @@
+/* ============================================================
+   ANIMATIONS — GSAP Scroll Reveal Classes
+   ============================================================ */
+
+/*
+  These classes are used as starting states for elements before
+  GSAP ScrollTrigger animates them in.
+*/
+
+/* Fade up elements */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(30px);
+  will-change: transform, opacity;
+}
+
+/* Specific elements that might need different reveals */
+.hero-content > * {
+  opacity: 0;
+}
+
+/* Ensure nothing is hidden if user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero-content > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero-orb {
+    animation: none !important;
+  }
+  /* Disable smooth scroll for accessibility */
+  html {
+    scroll-behavior: auto !important;
+  }
+}
