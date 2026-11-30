@@ -159,6 +159,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      user-select: none;
     }
     @media (max-width: 768px) {
       .gallery-stage { height: 360px; }
@@ -178,7 +179,66 @@
       border-radius: 4px;
       display: block;
       box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      transition: opacity 0.15s ease-in-out;
     }
+    .stage-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(10,10,10,0.85);
+      border: 1px solid #222;
+      color: #fff;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      z-index: 10;
+      line-height: 1;
+    }
+    .stage-nav-btn:hover {
+      background: #ff1a1a;
+      border-color: #ff1a1a;
+      color: #000;
+      transform: translateY(-50%) scale(1.08);
+    }
+    .stage-nav-btn.prev-btn { left: 1rem; }
+    .stage-nav-btn.next-btn { right: 1rem; }
+    .gallery-thumbs-track {
+      display: flex;
+      gap: 0.6rem;
+      padding: 0.85rem 1.25rem;
+      background: #0d0d0d;
+      border-top: 1px solid #1a1a1a;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #ff1a1a #111;
+      scroll-behavior: smooth;
+    }
+    .gallery-thumbs-track::-webkit-scrollbar { height: 6px; }
+    .gallery-thumbs-track::-webkit-scrollbar-track { background: #111; }
+    .gallery-thumbs-track::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+    .gallery-thumbs-track::-webkit-scrollbar-thumb:hover { background: #ff1a1a; }
+    .thumb-item {
+      position: relative;
+      flex: 0 0 92px;
+      height: 68px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 2px solid #1a1a1a;
+      cursor: pointer;
+      transition: all 0.2s;
+      opacity: 0.55;
+      background: #111;
+      padding: 0;
+    }
+    .thumb-item:hover { opacity: 0.9; border-color: #ff4d4d; }
+    .thumb-item.active { border-color: #ff1a1a; opacity: 1; transform: scale(1.04); box-shadow: 0 0 10px rgba(255,26,26,0.35); }
+    .thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
 
     .content-box {
       background: #0a0a0a;
@@ -273,19 +333,34 @@
       <div class="gallery-header">
         <div class="gallery-title-wrap">
           <span class="gallery-dot"></span>
-          <span>Conduit Flower Sculpture</span>
+          <span id="galleryCaption">Conduit Flower Sculpture</span>
         </div>
         <div class="gallery-header-right">
-          <span class="gallery-counter">1 / 1</span>
-          <a href="../assets/projects/conduit-flower/IMG_2493.JPG" target="_blank" rel="noopener" class="gallery-fullscreen-btn">Open Full Res ↗</a>
+          <span class="gallery-counter" id="galleryCounter">1 / 3</span>
+          <a href="../assets/projects/conduit-flower/IMG_2493.JPG" id="galleryFullRes" target="_blank" rel="noopener" class="gallery-fullscreen-btn">Open Full Res ↗</a>
         </div>
       </div>
 
       <!-- Main Stage -->
-      <div class="gallery-stage">
+      <div class="gallery-stage" id="galleryStage">
+        <button class="stage-nav-btn prev-btn" id="prevBtn" aria-label="Previous">‹</button>
         <div class="stage-media-wrap">
-          <img src="../assets/projects/conduit-flower/web/IMG_2493.JPG" alt="Conduit Flower Sculpture" />
+          <img id="mainStageImg" src="../assets/projects/conduit-flower/IMG_2493.JPG" alt="Conduit Flower Sculpture" />
         </div>
+        <button class="stage-nav-btn next-btn" id="nextBtn" aria-label="Next">›</button>
+      </div>
+
+      <!-- Thumbnail Rail -->
+      <div class="gallery-thumbs-track" id="thumbsTrack">
+        <button type="button" class="thumb-item active" data-index="0" aria-label="Photo 1">
+          <img src="../assets/projects/conduit-flower/IMG_2493.JPG" alt="Conduit Flower 1" loading="lazy" />
+        </button>
+        <button type="button" class="thumb-item" data-index="1" aria-label="Photo 2">
+          <img src="../assets/projects/conduit-flower/IMG_2534.JPG" alt="Conduit Flower 2" loading="lazy" />
+        </button>
+        <button type="button" class="thumb-item" data-index="2" aria-label="Photo 3">
+          <img src="../assets/projects/conduit-flower/IMG_2535.JPG" alt="Conduit Flower 3" loading="lazy" />
+        </button>
       </div>
     </div>
 
@@ -310,6 +385,60 @@
       <a href="conduit-runs.html" class="nav-btn">Next: Conduit Runs →</a>
     </div>
   </main>
+
+  <script>
+    (function () {
+      const mediaItems = [
+        { src: '../assets/projects/conduit-flower/IMG_2493.JPG', title: 'Conduit Flower — Photo 1' },
+        { src: '../assets/projects/conduit-flower/IMG_2534.JPG', title: 'Conduit Flower — Photo 2' },
+        { src: '../assets/projects/conduit-flower/IMG_2535.JPG', title: 'Conduit Flower — Photo 3' }
+      ];
+      let currentIndex = 0;
+      const mainImg = document.getElementById('mainStageImg');
+      const caption = document.getElementById('galleryCaption');
+      const counter = document.getElementById('galleryCounter');
+      const fullRes = document.getElementById('galleryFullRes');
+      const thumbs = document.querySelectorAll('.thumb-item');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const stage = document.getElementById('galleryStage');
+
+      function showItem(index) {
+        if (index < 0) index = mediaItems.length - 1;
+        if (index >= mediaItems.length) index = 0;
+        currentIndex = index;
+        const item = mediaItems[currentIndex];
+        mainImg.style.opacity = '0';
+        setTimeout(() => {
+          mainImg.src = item.src;
+          mainImg.alt = item.title;
+          mainImg.style.opacity = '1';
+        }, 80);
+        caption.textContent = item.title;
+        counter.textContent = (currentIndex + 1) + ' / ' + mediaItems.length;
+        fullRes.href = item.src;
+        thumbs.forEach((t, i) => {
+          t.classList.toggle('active', i === currentIndex);
+          if (i === currentIndex) t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        });
+      }
+
+      prevBtn.addEventListener('click', () => showItem(currentIndex - 1));
+      nextBtn.addEventListener('click', () => showItem(currentIndex + 1));
+      thumbs.forEach(t => t.addEventListener('click', () => showItem(parseInt(t.dataset.index, 10))));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') showItem(currentIndex - 1);
+        if (e.key === 'ArrowRight') showItem(currentIndex + 1);
+      });
+      let tx = 0;
+      stage.addEventListener('touchstart', e => { tx = e.changedTouches[0].screenX; }, { passive: true });
+      stage.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].screenX - tx;
+        if (dx < -45) showItem(currentIndex + 1);
+        if (dx > 45) showItem(currentIndex - 1);
+      }, { passive: true });
+    })();
+  </script>
 
 </body>
 

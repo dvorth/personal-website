@@ -231,6 +231,73 @@
       border-color: #ff1a1a;
       color: #ff1a1a;
     }
+    /* Gallery nav buttons */
+    .stage-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(10,10,10,0.85);
+      border: 1px solid #222;
+      color: #fff;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      z-index: 10;
+      line-height: 1;
+    }
+    .stage-nav-btn:hover {
+      background: #ff1a1a;
+      border-color: #ff1a1a;
+      color: #000;
+      transform: translateY(-50%) scale(1.08);
+    }
+    .stage-nav-btn.prev-btn { left: 1rem; }
+    .stage-nav-btn.next-btn { right: 1rem; }
+    .stage-media-wrap img {
+      max-width: 100%; max-height: 100%;
+      object-fit: contain; border-radius: 4px;
+      display: block; transition: opacity 0.15s ease-in-out;
+    }
+    .gallery-thumbs-track {
+      display: flex; gap: 0.6rem;
+      padding: 0.85rem 1.25rem;
+      background: #0d0d0d;
+      border-top: 1px solid #1a1a1a;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #ff1a1a #111;
+      scroll-behavior: smooth;
+    }
+    .gallery-thumbs-track::-webkit-scrollbar { height: 6px; }
+    .gallery-thumbs-track::-webkit-scrollbar-track { background: #111; }
+    .gallery-thumbs-track::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+    .gallery-thumbs-track::-webkit-scrollbar-thumb:hover { background: #ff1a1a; }
+    .thumb-item {
+      position: relative; flex: 0 0 92px; height: 68px;
+      border-radius: 4px; overflow: hidden;
+      border: 2px solid #1a1a1a; cursor: pointer;
+      transition: all 0.2s; opacity: 0.55;
+      background: #111; padding: 0;
+    }
+    .thumb-item:hover { opacity: 0.9; border-color: #ff4d4d; }
+    .thumb-item.active { border-color: #ff1a1a; opacity: 1; transform: scale(1.04); box-shadow: 0 0 10px rgba(255,26,26,0.35); }
+    .thumb-item img, .thumb-item video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .thumb-play-badge {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 24px; height: 24px;
+      background: rgba(0,0,0,0.75);
+      border: 1px solid #ff1a1a; border-radius: 50%;
+      color: #ff1a1a; font-size: 0.65rem;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
   </style>
 </head>
 
@@ -268,28 +335,49 @@
       </div>
     </div>
 
-    <!-- Scrolling Gallery Viewer -->
+    <!-- Gallery Viewer -->
     <div class="gallery-container">
       <div class="gallery-header">
         <div class="gallery-title-wrap">
           <span class="gallery-dot"></span>
-          <span>Video Walkthrough — Framing &amp; Pathway Inspection</span>
+          <span id="galleryCaption">Video Walkthrough — Framing &amp; Pathway Inspection</span>
         </div>
         <div class="gallery-header-right">
-          <span class="gallery-counter">1 / 1</span>
-          <a href="../assets/projects/resi/IMG_2451.MOV" target="_blank" rel="noopener" class="gallery-fullscreen-btn">Open Full Video ↗</a>
+          <span class="gallery-counter" id="galleryCounter">1 / 14</span>
+          <a href="../assets/projects/resi/IMG_2451.MOV" id="galleryFullRes" target="_blank" rel="noopener" class="gallery-fullscreen-btn">Open Full ↗</a>
         </div>
       </div>
 
       <!-- Main Stage -->
-      <div class="gallery-stage">
+      <div class="gallery-stage" id="galleryStage">
+        <button class="stage-nav-btn prev-btn" id="prevBtn" aria-label="Previous">‹</button>
         <div class="stage-media-wrap">
-          <video class="video-player" controls preload="metadata" playsinline>
+          <img id="mainStageImg" src="" alt="" style="display:none;" />
+          <video id="mainStageVideo" controls preload="metadata" playsinline>
             <source src="../assets/projects/resi/IMG_2451.MOV" type="video/quicktime">
             <source src="../assets/projects/resi/IMG_2451.MOV" type="video/mp4">
-            Your browser does not support the video tag.
           </video>
         </div>
+        <button class="stage-nav-btn next-btn" id="nextBtn" aria-label="Next">›</button>
+      </div>
+
+      <!-- Thumbnail Rail -->
+      <div class="gallery-thumbs-track" id="thumbsTrack">
+        <button type="button" class="thumb-item active" data-index="0" aria-label="Video 1"><video preload="none" muted playsinline style="width:100%;height:100%;object-fit:cover;pointer-events:none;"><source src="../assets/projects/resi/IMG_2451.MOV#t=0.5" type="video/mp4"></video><span class="thumb-play-badge">▶</span></button>
+        <button type="button" class="thumb-item" data-index="1" aria-label="Video 2"><video preload="none" muted playsinline style="width:100%;height:100%;object-fit:cover;pointer-events:none;"><source src="../assets/projects/resi/IMG_2526.MOV#t=0.5" type="video/mp4"></video><span class="thumb-play-badge">▶</span></button>
+        <button type="button" class="thumb-item" data-index="2" aria-label="Photo 1"><img src="../assets/projects/resi/IMG_2519.JPG" alt="Photo 1" loading="lazy" /></button>
+        <button type="button" class="thumb-item" data-index="3" aria-label="Photo 2"><img src="../assets/projects/resi/IMG_2520.JPG" alt="Photo 2" loading="lazy" /></button>
+        <button type="button" class="thumb-item" data-index="4" aria-label="Photo 3"><img src="../assets/projects/resi/IMG_2521.JPG" alt="Photo 3" loading="lazy" /></button>
+        <button type="button" class="thumb-item" data-index="5" aria-label="Photo 4"><img src="../assets/projects/resi/IMG_2522.JPG" alt="Photo 4" loading="lazy" /></button>
+        <button type="button" class="thumb-item" data-index="6" aria-label="Photo 5"><img src="../assets/projects/resi/IMG_2523.JPG" alt="Photo 5" loading="lazy" /></button>
+        <button type="button" class="thumb-item" data-index="7" aria-label="Photo 6"><img src="../assets/projects/resi/IMG_2524.JPG" alt="Photo 6" loading="lazy" /></button>
+        <button type="button" class="thumb-item" data-index="8" aria-label="Photo 7"><img src="../assets/projects/resi/IMG_2525.JPG" alt="Photo 7" loading="lazy" /></button>
+        <button type="button" class="thumb-item" data-index="9" aria-label="Photo 8"><img src="../assets/projects/resi/IMG_2527.JPG" alt="Photo 8" loading="lazy" /></button>
+        <button type="button" class="thumb-item" data-index="10" aria-label="Photo 9"><img src="../assets/projects/resi/IMG_2529.JPG" alt="Photo 9" loading="lazy" /></button>
+        <button type="button" class="thumb-item" data-index="11" aria-label="Photo 10"><img src="../assets/projects/resi/IMG_2530.JPG" alt="Photo 10" loading="lazy" /></button>
+        <button type="button" class="thumb-item" data-index="12" aria-label="Photo 11"><img src="../assets/projects/resi/IMG_2531.JPG" alt="Photo 11" loading="lazy" /></button>
+        <button type="button" class="thumb-item" data-index="13" aria-label="Photo 12"><img src="../assets/projects/resi/IMG_2532.JPG" alt="Photo 12" loading="lazy" /></button>
+        <button type="button" class="thumb-item" data-index="14" aria-label="Photo 13"><img src="../assets/projects/resi/IMG_2533.JPG" alt="Photo 13" loading="lazy" /></button>
       </div>
     </div>
 
@@ -314,6 +402,81 @@
     </div>
   </main>
 
+  <script>
+    (function () {
+      const mediaItems = [
+        { type: 'video', src: '../assets/projects/resi/IMG_2451.MOV', title: 'Video Walkthrough 1 — Framing & Pathway Inspection' },
+        { type: 'video', src: '../assets/projects/resi/IMG_2526.MOV', title: 'Video Walkthrough 2 — Branch Circuit Detail' },
+        { type: 'image', src: '../assets/projects/resi/IMG_2519.JPG', title: 'Resi Rough-In — Photo 1' },
+        { type: 'image', src: '../assets/projects/resi/IMG_2520.JPG', title: 'Resi Rough-In — Photo 2' },
+        { type: 'image', src: '../assets/projects/resi/IMG_2521.JPG', title: 'Resi Rough-In — Photo 3' },
+        { type: 'image', src: '../assets/projects/resi/IMG_2522.JPG', title: 'Resi Rough-In — Photo 4' },
+        { type: 'image', src: '../assets/projects/resi/IMG_2523.JPG', title: 'Resi Rough-In — Photo 5' },
+        { type: 'image', src: '../assets/projects/resi/IMG_2524.JPG', title: 'Resi Rough-In — Photo 6' },
+        { type: 'image', src: '../assets/projects/resi/IMG_2525.JPG', title: 'Resi Rough-In — Photo 7' },
+        { type: 'image', src: '../assets/projects/resi/IMG_2527.JPG', title: 'Resi Rough-In — Photo 8' },
+        { type: 'image', src: '../assets/projects/resi/IMG_2529.JPG', title: 'Resi Rough-In — Photo 9' },
+        { type: 'image', src: '../assets/projects/resi/IMG_2530.JPG', title: 'Resi Rough-In — Photo 10' },
+        { type: 'image', src: '../assets/projects/resi/IMG_2531.JPG', title: 'Resi Rough-In — Photo 11' },
+        { type: 'image', src: '../assets/projects/resi/IMG_2532.JPG', title: 'Resi Rough-In — Photo 12' },
+        { type: 'image', src: '../assets/projects/resi/IMG_2533.JPG', title: 'Resi Rough-In — Photo 13' }
+      ];
+      let currentIndex = 0;
+      const mainImg = document.getElementById('mainStageImg');
+      const mainVideo = document.getElementById('mainStageVideo');
+      const caption = document.getElementById('galleryCaption');
+      const counter = document.getElementById('galleryCounter');
+      const fullRes = document.getElementById('galleryFullRes');
+      const thumbs = document.querySelectorAll('.thumb-item');
+      const stage = document.getElementById('galleryStage');
+
+      function showItem(index) {
+        if (index < 0) index = mediaItems.length - 1;
+        if (index >= mediaItems.length) index = 0;
+        currentIndex = index;
+        const item = mediaItems[currentIndex];
+        if (item.type === 'video') {
+          mainImg.style.display = 'none';
+          mainVideo.pause();
+          mainVideo.src = item.src;
+          mainVideo.load();
+          mainVideo.style.display = 'block';
+          fullRes.textContent = 'Open Video ↗';
+        } else {
+          mainVideo.pause();
+          mainVideo.style.display = 'none';
+          mainImg.style.opacity = '0';
+          mainImg.style.display = 'block';
+          setTimeout(() => { mainImg.src = item.src; mainImg.alt = item.title; mainImg.style.opacity = '1'; }, 80);
+          fullRes.textContent = 'Open Full Res ↗';
+        }
+        caption.textContent = item.title;
+        counter.textContent = (currentIndex + 1) + ' / ' + mediaItems.length;
+        fullRes.href = item.src;
+        thumbs.forEach((t, i) => {
+          t.classList.toggle('active', i === currentIndex);
+          if (i === currentIndex) t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        });
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => showItem(currentIndex - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => showItem(currentIndex + 1));
+      thumbs.forEach(t => t.addEventListener('click', () => showItem(parseInt(t.dataset.index, 10))));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') showItem(currentIndex - 1);
+        if (e.key === 'ArrowRight') showItem(currentIndex + 1);
+      });
+      let tx = 0;
+      stage.addEventListener('touchstart', e => { tx = e.changedTouches[0].screenX; }, { passive: true });
+      stage.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].screenX - tx;
+        if (dx < -45) showItem(currentIndex + 1);
+        if (dx > 45) showItem(currentIndex - 1);
+      }, { passive: true });
+    })();
+  </script>
+
 </body>
 
 </html>
+
