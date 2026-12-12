@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Build — Derek Vorthmann</title>
+  <link rel="stylesheet" href="../assets/theme/theme.css" />
+  <script src="../assets/theme/theme.js"></script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+    a:hover { color: var(--accent-hover); }
+    ::selection { background: var(--accent); color: var(--on-accent); }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      background: var(--surface-glass);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .back-link:hover { color: var(--accent-hover); }
+    .brand-title {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 6rem;
+    }
+
+    .project-header {
+      margin-bottom: 2.5rem;
+    }
+    .tag-row {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 3px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--heading);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+    .lead {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 760px;
+      margin-bottom: 1.5rem;
+    }
+    .meta-bar {
+      display: flex;
+      gap: 2rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+    .meta-item strong {
+      color: var(--heading);
+      display: block;
+      font-size: 0.95rem;
+      margin-top: 0.15rem;
+    }
+
+    /* Scrolling Gallery Viewer */
+    .gallery-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+    }
+    .gallery-header {
+      padding: 0.85rem 1.25rem;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--heading);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .gallery-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .gallery-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .gallery-header-right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .gallery-counter {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .gallery-fullscreen-btn {
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .gallery-fullscreen-btn:hover {
+      color: var(--accent-hover);
+    }
+
+    /* Main Stage */
+    .gallery-stage {
+      position: relative;
+      width: 100%;
+      height: 540px;
+      background: var(--surface-sunken);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    @media (max-width: 768px) {
+      .gallery-stage { height: 360px; }
+    }
+    .stage-img-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .stage-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 4px;
+      display: block;
+      transition: opacity 0.15s ease-in-out;
+    }
+    .stage-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface-glass);
+      border: 1px solid var(--border);
+      color: var(--heading);
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      z-index: 10;
+      line-height: 1;
+    }
+    .stage-nav-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+      transform: translateY(-50%) scale(1.08);
+    }
+    .stage-nav-btn.prev-btn { left: 1rem; }
+    .stage-nav-btn.next-btn { right: 1rem; }
+
+    /* Thumbnails Scroll Track */
+    .gallery-thumbs-track {
+      display: flex;
+      gap: 0.6rem;
+      padding: 0.85rem 1.25rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) var(--surface-2);
+      scroll-behavior: smooth;
+    }
+    .gallery-thumbs-track::-webkit-scrollbar {
+      height: 6px;
+    }
+    .gallery-thumbs-track::-webkit-scrollbar-track {
+      background: var(--surface-2);
+    }
+    .gallery-thumbs-track::-webkit-scrollbar-thumb {
+      background: var(--text-faint);
+      border-radius: 3px;
+    }
+    .gallery-thumbs-track::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+    .thumb-item {
+      flex: 0 0 92px;
+      height: 68px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+      opacity: 0.55;
+      background: var(--surface-2);
+      padding: 0;
+    }
+    .thumb-item:hover {
+      opacity: 0.9;
+      border-color: var(--accent-hover);
+    }
+    .thumb-item.active {
+      border-color: var(--accent);
+      opacity: 1;
+      transform: scale(1.04);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .content-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .content-box h2 {
+      font-size: 1.3rem;
+      color: var(--heading);
+      margin-bottom: 1rem;
+      border-left: 3px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+    .content-box p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+    .content-box ul {
+      padding-left: 1.4rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+    .content-box ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .project-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      padding: 0.8rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="top-nav">
+    <a href="../index.html#portfolio" class="back-link">← Back to Portfolio</a>
+    <span class="brand-title">Derek Vorthmann &bull; Projects</span>
+  </header>
+
+  <main class="container">
+    <div class="project-header">
+      <div class="tag-row">
+        <span class="tag">Load Center</span>
+        <span class="tag">Panel Makeup</span>
+        <span class="tag">Termination</span>
+        <span class="tag">Residential</span>
+      </div>
+      <h1>Panel Build</h1>
+      <p class="lead">Step-by-step makeup of a 100A residential load center, from cables pulled into the can to a fully dressed and terminated panel.</p>
+
+      <div class="meta-bar">
+        <div class="meta-item">
+          Category
+          <strong>Residential Service Equipment</strong>
+        </div>
+        <div class="meta-item">
+          Equipment
+          <strong>100A Main Breaker Load Center</strong>
+        </div>
+        <div class="meta-item">
+          Timeline
+          <strong>Dec 8 &ndash; 9, 2026</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unified Scrolling Gallery Viewer -->
+    <div class="gallery-container">
+      <div class="gallery-header">
+        <div class="gallery-title-wrap">
+          <span class="gallery-dot"></span>
+          <span id="galleryCaption">Rough-In: Cables Pulled Into the Panel</span>
+        </div>
+        <div class="gallery-header-right">
+          <span class="gallery-counter" id="galleryCounter">1 / 9</span>
+          <a href="../assets/projects/panel-build/IMG_2560.jpg" id="galleryFullRes" target="_blank" rel="noopener" class="gallery-fullscreen-btn">Open Full Res ↗</a>
+        </div>
+      </div>
+
+      <!-- Main Stage -->
+      <div class="gallery-stage" id="galleryStage">
+        <button class="stage-nav-btn prev-btn" id="prevBtn" aria-label="Previous photo">‹</button>
+        <div class="stage-img-wrap">
+          <img id="mainStageImg" src="../assets/projects/panel-build/web/IMG_2560.jpg" alt="Rough-In: Cables Pulled Into the Panel" />
+        </div>
+        <button class="stage-nav-btn next-btn" id="nextBtn" aria-label="Next photo">›</button>
+      </div>
+
+      <!-- Horizontal Thumbnails Rail -->
+      <div class="gallery-thumbs-track" id="thumbsTrack">
+        <button type="button" class="thumb-item active" data-index="0" aria-label="Photo 1">
+          <img src="../assets/projects/panel-build/thumbs/IMG_2560.jpg" alt="Rough-In: Cables Pulled Into the Panel" loading="lazy" />
+        </button>
+        <button type="button" class="thumb-item" data-index="1" aria-label="Photo 2">
+          <img src="../assets/projects/panel-build/thumbs/IMG_2561.jpg" alt="Grounds Landed: Left Ground Bar" loading="lazy" />
+        </button>
+        <button type="button" class="thumb-item" data-index="2" aria-label="Photo 3">
+          <img src="../assets/projects/panel-build/thumbs/IMG_2562.jpg" alt="Grounds Landed: Right Ground Bar" loading="lazy" />
+        </button>
+        <button type="button" class="thumb-item" data-index="3" aria-label="Photo 4">
+          <img src="../assets/projects/panel-build/thumbs/IMG_2563.jpg" alt="All Equipment Grounds Terminated" loading="lazy" />
+        </button>
+        <button type="button" class="thumb-item" data-index="4" aria-label="Photo 5">
+          <img src="../assets/projects/panel-build/thumbs/IMG_2564.jpg" alt="Neutrals Landed: Left Side" loading="lazy" />
+        </button>
+        <button type="button" class="thumb-item" data-index="5" aria-label="Photo 6">
+          <img src="../assets/projects/panel-build/thumbs/IMG_2565.jpg" alt="Neutrals Landed: Right Side" loading="lazy" />
+        </button>
+        <button type="button" class="thumb-item" data-index="6" aria-label="Photo 7">
+          <img src="../assets/projects/panel-build/thumbs/IMG_2566.jpg" alt="Hots Terminated on Breakers: Left Side" loading="lazy" />
+        </button>
+        <button type="button" class="thumb-item" data-index="7" aria-label="Photo 8">
+          <img src="../assets/projects/panel-build/thumbs/IMG_2567.jpg" alt="Hots Terminated on Breakers: Right Side" loading="lazy" />
+        </button>
+        <button type="button" class="thumb-item" data-index="8" aria-label="Photo 9">
+          <img src="../assets/projects/panel-build/thumbs/IMG_2568.jpg" alt="Completed Panel" loading="lazy" />
+        </button>
+      </div>
+    </div>
+
+    <div class="content-box">
+      <h2>Project Overview</h2>
+      <p>A full panel makeup on a 100A main breaker load center, photographed over two days to show each stage of the build: grounds first, then neutrals, then hots landed on their breakers.</p>
+    </div>
+
+    <div class="content-box">
+      <h2>Build Sequence</h2>
+      <ul>
+        <li><strong>Rough-in.</strong> NM cables brought in through the top of the enclosure with connectors, sheathing stripped and conductors left long and bundled by circuit.</li>
+        <li><strong>Grounding.</strong> Bare equipment grounding conductors dressed down each side of the can and landed on the ground bars, one per terminal.</li>
+        <li><strong>Neutrals.</strong> White grounded conductors routed along the sides, tied neatly, and terminated on the neutral bars.</li>
+        <li><strong>Hots.</strong> Black and red ungrounded conductors formed out to their single-pole breakers on both sides of the bus.</li>
+        <li><strong>Finish.</strong> Final dress and inspection of the completed panel with every circuit landed.</li>
+      </ul>
+    </div>
+
+    <div class="project-nav">
+      <a href="resi.html" class="nav-btn">← Prev: Resi Project</a>
+      <a href="../index.html#portfolio" class="nav-btn">Back to All Projects →</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const photos = [
+        { src: '../assets/projects/panel-build/web/IMG_2560.jpg', fullSrc: '../assets/projects/panel-build/IMG_2560.jpg', title: 'Rough-In: Cables Pulled Into the Panel' },
+        { src: '../assets/projects/panel-build/web/IMG_2561.jpg', fullSrc: '../assets/projects/panel-build/IMG_2561.jpg', title: 'Grounds Landed: Left Ground Bar' },
+        { src: '../assets/projects/panel-build/web/IMG_2562.jpg', fullSrc: '../assets/projects/panel-build/IMG_2562.jpg', title: 'Grounds Landed: Right Ground Bar' },
+        { src: '../assets/projects/panel-build/web/IMG_2563.jpg', fullSrc: '../assets/projects/panel-build/IMG_2563.jpg', title: 'All Equipment Grounds Terminated' },
+        { src: '../assets/projects/panel-build/web/IMG_2564.jpg', fullSrc: '../assets/projects/panel-build/IMG_2564.jpg', title: 'Neutrals Landed: Left Side' },
+        { src: '../assets/projects/panel-build/web/IMG_2565.jpg', fullSrc: '../assets/projects/panel-build/IMG_2565.jpg', title: 'Neutrals Landed: Right Side' },
+        { src: '../assets/projects/panel-build/web/IMG_2566.jpg', fullSrc: '../assets/projects/panel-build/IMG_2566.jpg', title: 'Hots Terminated on Breakers: Left Side' },
+        { src: '../assets/projects/panel-build/web/IMG_2567.jpg', fullSrc: '../assets/projects/panel-build/IMG_2567.jpg', title: 'Hots Terminated on Breakers: Right Side' },
+        { src: '../assets/projects/panel-build/web/IMG_2568.jpg', fullSrc: '../assets/projects/panel-build/IMG_2568.jpg', title: 'Completed Panel' }
+      ];
+
+      let currentIndex = 0;
+      const mainImg = document.getElementById('mainStageImg');
+      const caption = document.getElementById('galleryCaption');
+      const counter = document.getElementById('galleryCounter');
+      const fullRes = document.getElementById('galleryFullRes');
+      const thumbs = document.querySelectorAll('.thumb-item');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const stage = document.getElementById('galleryStage');
+
+      function showPhoto(index) {
+        if (index < 0) index = photos.length - 1;
+        if (index >= photos.length) index = 0;
+        currentIndex = index;
+
+        mainImg.style.opacity = '0';
+        setTimeout(() => {
+          mainImg.src = photos[currentIndex].src;
+          mainImg.alt = photos[currentIndex].title;
+          caption.textContent = photos[currentIndex].title;
+          counter.textContent = (currentIndex + 1) + ' / ' + photos.length;
+          fullRes.href = photos[currentIndex].fullSrc || photos[currentIndex].src;
+          mainImg.style.opacity = '1';
+        }, 120);
+
+        thumbs.forEach((thumb, i) => {
+          if (i === currentIndex) {
+            thumb.classList.add('active');
+            thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          } else {
+            thumb.classList.remove('active');
+          }
+        });
+      }
+
+      prevBtn.addEventListener('click', () => showPhoto(currentIndex - 1));
+      nextBtn.addEventListener('click', () => showPhoto(currentIndex + 1));
+
+      thumbs.forEach((thumb) => {
+        thumb.addEventListener('click', () => {
+          const idx = parseInt(thumb.getAttribute('data-index'), 10);
+          showPhoto(idx);
+        });
+      });
+
+      // Keyboard arrow navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') showPhoto(currentIndex - 1);
+        if (e.key === 'ArrowRight') showPhoto(currentIndex + 1);
+      });
+
+      // Touch swipe support on stage
+      let touchStartX = 0;
+      stage.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const touchEndX = e.changedTouches[0].screenX;
+        if (touchStartX - touchEndX > 45) showPhoto(currentIndex + 1);
+        if (touchEndX - touchStartX > 45) showPhoto(currentIndex - 1);
+      }, { passive: true });
+    })();
+  </script>
+</body>
+
+</html>
