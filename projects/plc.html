@@ -384,11 +384,11 @@
       <div class="gallery-header">
         <div class="gallery-title-wrap">
           <span class="gallery-dot"></span>
-          <span id="galleryCaption">PLC Controller Unit &amp; Power Module</span>
+          <span id="galleryCaption">Live System Walkthrough Video</span>
         </div>
         <div class="gallery-header-right">
           <span class="gallery-counter" id="galleryCounter">1 / 3</span>
-          <a href="../assets/projects/plc/PLC_Thumbnail.png" id="galleryFullRes" target="_blank" rel="noopener" class="gallery-fullscreen-btn">Open Full Res ↗</a>
+          <a href="../assets/projects/plc/IMG_2459.MOV" id="galleryFullRes" target="_blank" rel="noopener" class="gallery-fullscreen-btn">Open Video ↗</a>
         </div>
       </div>
 
@@ -396,24 +396,24 @@
       <div class="gallery-stage" id="galleryStage">
         <button class="stage-nav-btn prev-btn" id="prevBtn" aria-label="Previous media">‹</button>
         <div class="stage-media-wrap">
-          <img id="mainStageImg" src="../assets/projects/plc/web/PLC_Thumbnail.png" alt="PLC Controller Unit" />
-          <video id="mainStageVideo" controls preload="none" playsinline style="display: none;"></video>
+          <img id="mainStageImg" src="../assets/projects/plc/web/PLC_Thumbnail.png" alt="PLC Controller Unit" style="display: none;" />
+          <video id="mainStageVideo" controls preload="metadata" playsinline src="../assets/projects/plc/IMG_2459.MOV"></video>
         </div>
         <button class="stage-nav-btn next-btn" id="nextBtn" aria-label="Next media">›</button>
       </div>
 
       <!-- Horizontal Thumbnails Rail -->
       <div class="gallery-thumbs-track" id="thumbsTrack">
-        <button type="button" class="thumb-item active" data-index="0" aria-label="PLC Unit">
-          <img src="../assets/projects/plc/web/PLC_Thumbnail.png" alt="PLC Unit" loading="lazy" />
-        </button>
-        <button type="button" class="thumb-item" data-index="1" aria-label="Board Setup">
-          <img src="../assets/projects/plc/web/IMG_2456.JPG" alt="Board Setup" loading="lazy" />
-        </button>
-        <button type="button" class="thumb-item" data-index="2" aria-label="Video Walkthrough">
+        <button type="button" class="thumb-item active" data-index="0" aria-label="Video Walkthrough">
           <video preload="none" muted playsinline style="width:100%; height:100%; object-fit:cover; pointer-events:none;">
             <source src="../assets/projects/plc/IMG_2459.MOV#t=0.5" type="video/mp4">          </video>
           <span class="thumb-play-badge">▶</span>
+        </button>
+        <button type="button" class="thumb-item" data-index="1" aria-label="PLC Unit">
+          <img src="../assets/projects/plc/web/PLC_Thumbnail.png" alt="PLC Unit" loading="lazy" />
+        </button>
+        <button type="button" class="thumb-item" data-index="2" aria-label="Board Setup">
+          <img src="../assets/projects/plc/web/IMG_2456.JPG" alt="Board Setup" loading="lazy" />
         </button>
       </div>
     </div>
@@ -442,9 +442,9 @@
   <script>
     (function () {
       const mediaItems = [
+        { type: 'video', src: '../assets/projects/plc/IMG_2459.MOV', title: 'Live System Walkthrough Video' },
         { type: 'image', src: '../assets/projects/plc/web/PLC_Thumbnail.png', fullSrc: '../assets/projects/plc/PLC_Thumbnail.png', title: 'PLC Controller Unit & Power Module' },
-        { type: 'image', src: '../assets/projects/plc/web/IMG_2456.JPG', fullSrc: '../assets/projects/plc/IMG_2456.JPG', title: 'Control Board Setup & Component Layout' },
-        { type: 'video', src: '../assets/projects/plc/IMG_2459.MOV', title: 'Live System Walkthrough Video' }
+        { type: 'image', src: '../assets/projects/plc/web/IMG_2456.JPG', fullSrc: '../assets/projects/plc/IMG_2456.JPG', title: 'Control Board Setup & Component Layout' }
       ];
 
       let currentIndex = 0;
