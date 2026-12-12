@@ -37,23 +37,74 @@
       transform: translateX(-180px);
       transition: transform 0.3s ease;
     }
-    nav:hover {
+    nav.open,
+    nav.peek {
       transform: translateX(0);
     }
-    /* Visible tab/strip when sidebar is collapsed */
-    nav::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      right: 0;
-      transform: translateY(-50%);
-      width: 3px;
-      height: 60px;
-      background: #ff1a1a;
-      border-radius: 2px;
-      transition: opacity 0.3s;
+    /* Hover-to-open only on devices with a real pointer; touch uses the tap toggle */
+    @media (hover: hover) {
+      nav:hover { transform: translateX(0); }
+      nav:hover .nav-toggle { opacity: 0; pointer-events: none; }
+      .nav-toggle:hover { background: #140606; }
     }
-    nav:hover::after { opacity: 0; }
+    /* Always-visible "MENU" tab on the collapsed strip */
+    .nav-toggle {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 40px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      background: none;
+      border: none;
+      border-left: 1px solid #1a1a1a;
+      color: #ff1a1a;
+      cursor: pointer;
+      font: inherit;
+      z-index: 2;
+      transition: opacity 0.3s, background 0.2s;
+    }
+    .nav-toggle:focus-visible { outline: 2px solid #ff1a1a; outline-offset: -2px; }
+    .nav-toggle .bars {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-toggle .bars span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 1px;
+    }
+    .nav-toggle .label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+    .nav-toggle .chevron {
+      font-size: 0.9rem;
+      line-height: 1;
+      animation: nav-nudge 1.6s ease-in-out infinite;
+    }
+    @keyframes nav-nudge {
+      0%, 100% { transform: translateX(0); opacity: 0.6; }
+      50% { transform: translateX(3px); opacity: 1; }
+    }
+    nav.open .nav-toggle,
+    nav.peek .nav-toggle { opacity: 0; pointer-events: none; }
+    nav.open .nav-toggle { pointer-events: auto; }
+    @media (prefers-reduced-motion: reduce) {
+      nav { transition: none; }
+      .nav-toggle .chevron { animation: none; }
+    }
     nav ul { list-style: none; }
     nav ul li { margin: 0; }
     nav ul li a {
@@ -538,7 +589,12 @@
 <body>
 
   <!-- ========== SIDEBAR NAV ========== -->
-  <nav>
+  <nav id="side-nav" aria-label="Site sections">
+    <button class="nav-toggle" type="button" aria-controls="side-nav" aria-expanded="false" aria-label="Open menu">
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="label" aria-hidden="true">Menu</span>
+      <span class="chevron" aria-hidden="true">&rsaquo;</span>
+    </button>
     <ul>
       <li><a href="#hero">Home</a></li>
       <li><a href="#portfolio">Work</a></li>
@@ -933,6 +989,39 @@
     <p style="margin-top: 0.75rem; color: #444; font-size: 0.75rem;">&copy; Derek Vorthmann &bull; Cupertino, CA</p>
   </footer>
 
+  <script>
+    // Side menu: tap/click to open (touch devices can't hover),
+    // close on link click or outside tap, and peek open once on first visit.
+    (function () {
+      var nav = document.getElementById('side-nav');
+      var toggle = nav.querySelector('.nav-toggle');
+      function setOpen(open) {
+        nav.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      toggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setOpen(!nav.classList.contains('open'));
+      });
+      nav.querySelectorAll('ul a').forEach(function (a) {
+        a.addEventListener('click', function () { setOpen(false); });
+      });
+      document.addEventListener('click', function (e) {
+        if (!nav.contains(e.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setOpen(false);
+      });
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var seen = false;
+      try { seen = sessionStorage.getItem('navPeeked') === '1'; } catch (err) {}
+      if (!seen && !reduce) {
+        setTimeout(function () { nav.classList.add('peek'); }, 700);
+        setTimeout(function () { nav.classList.remove('peek'); }, 2200);
+        try { sessionStorage.setItem('navPeeked', '1'); } catch (err) {}
+      }
+    })();
+  </script>
 </body>
 
 </html>
