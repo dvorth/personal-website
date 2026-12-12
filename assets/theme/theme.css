@@ -1,6 +1,6 @@
 /* ===== THEME COLORS =====
    Dark:  Mercury ~60% (#5B6164) primary, light blue Cobalt (#B3C8EE) highlights
-   Light: Cobalt 100% (#20283A) primary, Mercury 33% (#E4E6E8) secondary */
+   Light: bluer Cobalt 33% (#A0B0CC) primary, Mercury 100% (#0D0E10) text and highlights */
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -24,23 +24,23 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #E4E6E8;
-  --surface: #F1F2F3;
-  --surface-2: #D7DADD;
-  --surface-sunken: #D7DADD;
-  --surface-glass: rgba(241, 242, 243, 0.9);
-  --border: #C5CAD0;
-  --heading: #20283A;
-  --text: #2B3240;
-  --text-muted: #4A5466;
-  --text-dim: #5E6778;
-  --text-faint: #737B88;
-  --accent: #20283A;
-  --accent-hover: #506981;
-  --accent-soft: rgba(32, 40, 58, 0.08);
-  --accent-glow: rgba(32, 40, 58, 0.2);
+  --bg: #A0B0CC;
+  --surface: #B3C1DA;
+  --surface-2: #93A4C2;
+  --surface-sunken: #93A4C2;
+  --surface-glass: rgba(179, 193, 218, 0.9);
+  --border: #8495B3;
+  --heading: #0D0E10;
+  --text: #0D0E10;
+  --text-muted: #1E2227;
+  --text-dim: #2B3036;
+  --text-faint: #3A4047;
+  --accent: #0D0E10;
+  --accent-hover: #383E42;
+  --accent-soft: rgba(13, 14, 16, 0.1);
+  --accent-glow: rgba(13, 14, 16, 0.25);
   --on-accent: #E4E6E8;
-  --overlay: rgba(228, 230, 232, 0.88);
+  --overlay: rgba(179, 193, 218, 0.88);
 }
 
 body { transition: background-color 0.25s ease, color 0.25s ease; }
