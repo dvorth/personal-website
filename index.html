@@ -534,6 +534,10 @@
       border-color: var(--accent);
     }
     textarea { resize: vertical; min-height: 120px; }
+    .hp { display: none; }
+    .form-status { font-size: 0.85rem; color: var(--text-dim); min-height: 1.2em; margin: 0; }
+    .form-status.ok { color: var(--accent); }
+    .form-status.err { color: #e5534b; }
 
     .contact-info h3 {
       color: var(--heading);
@@ -955,14 +959,18 @@
 
         <div class="contact-grid">
           <div>
-            <form>
+            <!-- To deliver messages without opening the visitor's email app, paste a
+                 Web3Forms access key (web3forms.com) into data-access-key. Left empty,
+                 the form opens the visitor's email app with the message filled in. -->
+            <form id="contact-form" data-access-key="" data-mailto="derekv0rthmann@gmail.com" novalidate>
+              <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <div>
                 <label for="name">Name</label>
-                <input type="text" id="name" name="name" autocomplete="name" />
+                <input type="text" id="name" name="name" autocomplete="name" required />
               </div>
               <div>
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" autocomplete="email" />
+                <input type="email" id="email" name="email" autocomplete="email" required />
               </div>
               <div>
                 <label for="subject">Subject</label>
@@ -970,9 +978,10 @@
               </div>
               <div>
                 <label for="message">Message</label>
-                <textarea id="message" name="message" rows="5"></textarea>
+                <textarea id="message" name="message" rows="5" required></textarea>
               </div>
               <button type="submit" class="btn btn-primary">Send Message</button>
+              <p class="form-status" role="status" aria-live="polite"></p>
             </form>
           </div>
           <div class="contact-info">
@@ -1038,6 +1047,50 @@
         setTimeout(function () { nav.classList.remove('peek'); }, 2200);
         try { sessionStorage.setItem('navPeeked', '1'); } catch (err) {}
       }
+    })();
+  </script>
+  <script>
+    (function () {
+      var form = document.getElementById('contact-form');
+      if (!form) return;
+      var status = form.querySelector('.form-status');
+      var button = form.querySelector('button[type="submit"]');
+      function say(msg, kind) { status.textContent = msg; status.className = 'form-status' + (kind ? ' ' + kind : ''); }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          say('Please fill in your name, a valid email, and a message.', 'err');
+          form.reportValidity();
+          return;
+        }
+        var data = new FormData(form);
+        var key = form.dataset.accessKey;
+
+        if (!key) {
+          // No form service configured: open the visitor's email app, prefilled.
+          var subject = data.get('subject') || ('Website message from ' + data.get('name'));
+          var body = data.get('message') + '\n\n' + data.get('name') + ' (' + data.get('email') + ')';
+          window.location.href = 'mailto:' + form.dataset.mailto +
+            '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+          say('Opening your email app\u2026 If nothing happens, email ' + form.dataset.mailto + ' directly.');
+          return;
+        }
+
+        data.append('access_key', key);
+        data.append('from_name', 'Personal website');
+        if (!data.get('subject')) data.set('subject', 'Website message from ' + data.get('name'));
+        button.disabled = true;
+        say('Sending\u2026');
+        fetch('https://api.web3forms.com/submit', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (res.success) { form.reset(); say('Thanks! Your message was sent.', 'ok'); }
+            else { throw new Error(res.message); }
+          })
+          .catch(function () { say('Sorry, that didn\u2019t send. Please email ' + form.dataset.mailto + ' directly.', 'err'); })
+          .finally(function () { button.disabled = false; });
+      });
     })();
   </script>
 </body>
