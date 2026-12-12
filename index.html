@@ -5,20 +5,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Derek Vorthmann | Electrical Trainee Portfolio</title>
+  <link rel="stylesheet" href="assets/theme/theme.css" />
+  <script src="assets/theme/theme.js"></script>
   <style>
     /* ===== RESET & BASE ===== */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #000;
-      color: #ccc;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
     }
-    a { color: #ff1a1a; text-decoration: none; }
-    a:hover { color: #ff4d4d; }
-    ::selection { background: #ff1a1a; color: #000; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); }
+    ::selection { background: var(--accent); color: var(--on-accent); }
 
     /* ===== SIDEBAR NAV ===== */
     nav {
@@ -27,8 +29,8 @@
       left: 0;
       width: 220px;
       height: 100vh;
-      background: #0a0a0a;
-      border-right: 1px solid #1a1a1a;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -49,7 +51,7 @@
       transform: translateY(-50%);
       width: 3px;
       height: 60px;
-      background: #ff1a1a;
+      background: var(--accent);
       border-radius: 2px;
       transition: opacity 0.3s;
     }
@@ -59,7 +61,7 @@
     nav ul li a {
       display: block;
       padding: 0.85rem 1.8rem;
-      color: #666;
+      color: var(--text-dim);
       font-size: 0.85rem;
       font-weight: 500;
       letter-spacing: 0.08em;
@@ -68,9 +70,9 @@
       border-left: 3px solid transparent;
     }
     nav ul li a:hover {
-      color: #ff1a1a;
+      color: var(--accent);
       padding-left: 2.2rem;
-      border-left-color: #ff1a1a;
+      border-left-color: var(--accent);
     }
 
     /* ===== MAIN CONTENT ===== */
@@ -86,7 +88,7 @@
       align-items: center;
       justify-content: center;
       padding: 6rem 3rem;
-      border-bottom: 1px solid #111;
+      border-bottom: 1px solid var(--surface-2);
     }
     .container {
       max-width: 900px;
@@ -101,16 +103,16 @@
     #hero h1 {
       font-size: clamp(2.5rem, 6vw, 5rem);
       font-weight: 800;
-      color: #fff;
+      color: var(--heading);
       line-height: 1.1;
       margin-bottom: 1.5rem;
     }
     #hero h1 span {
-      color: #ff1a1a;
+      color: var(--accent);
     }
     #hero p {
       font-size: 1.15rem;
-      color: #777;
+      color: var(--text-muted);
       max-width: 520px;
       margin: 0 auto 2.5rem;
     }
@@ -132,21 +134,21 @@
       border: none;
     }
     .btn-primary {
-      background: #ff1a1a;
-      color: #000;
+      background: var(--accent);
+      color: var(--on-accent);
     }
     .btn-primary:hover {
-      background: #ff4d4d;
-      color: #000;
+      background: var(--accent-hover);
+      color: var(--on-accent);
     }
     .btn-ghost {
       background: transparent;
-      color: #ff1a1a;
-      border: 1px solid #ff1a1a;
+      color: var(--accent);
+      border: 1px solid var(--accent);
     }
     .btn-ghost:hover {
-      background: #ff1a1a;
-      color: #000;
+      background: var(--accent);
+      color: var(--on-accent);
     }
 
     /* ===== SECTION HEADERS ===== */
@@ -154,17 +156,17 @@
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.15em;
-      color: #ff1a1a;
+      color: var(--accent);
       margin-bottom: 0.5rem;
     }
     .section-title {
       font-size: clamp(1.8rem, 4vw, 2.8rem);
       font-weight: 700;
-      color: #fff;
+      color: var(--heading);
       margin-bottom: 1rem;
     }
     .section-desc {
-      color: #666;
+      color: var(--text-dim);
       max-width: 540px;
       margin-bottom: 2.5rem;
     }
@@ -177,8 +179,8 @@
       margin-top: 1.5rem;
     }
     .project-card {
-      background: #0a0a0a;
-      border: 1px solid #1a1a1a;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
       display: flex;
@@ -189,17 +191,17 @@
       cursor: pointer;
     }
     .project-card:hover {
-      border-color: #ff1a1a;
+      border-color: var(--accent);
       transform: translateY(-4px);
-      box-shadow: 0 8px 24px rgba(255, 26, 26, 0.15);
+      box-shadow: 0 8px 24px var(--accent-glow);
     }
     .project-card:hover .card-body h3 {
-      color: #ff1a1a;
+      color: var(--accent);
     }
     .card-action {
       margin-top: auto;
       padding-top: 0.8rem;
-      color: #ff1a1a;
+      color: var(--accent);
       font-size: 0.85rem;
       font-weight: 600;
       display: flex;
@@ -213,7 +215,7 @@
     .card-img {
       position: relative;
       height: 220px;
-      background: #111;
+      background: var(--surface-2);
       overflow: hidden;
     }
     .card-img img,
@@ -231,9 +233,9 @@
       position: absolute;
       top: 10px;
       right: 10px;
-      background: rgba(0, 0, 0, 0.85);
-      color: #ff1a1a;
-      border: 1px solid #ff1a1a;
+      background: var(--overlay);
+      color: var(--accent);
+      border: 1px solid var(--accent);
       font-size: 0.65rem;
       font-weight: 600;
       letter-spacing: 0.05em;
@@ -250,12 +252,12 @@
     }
     .card-body h3 {
       font-size: 1.25rem;
-      color: #fff;
+      color: var(--heading);
       margin-bottom: 0.4rem;
     }
     .card-body p {
       font-size: 0.85rem;
-      color: #777;
+      color: var(--text-muted);
       margin-bottom: 0.75rem;
       line-height: 1.5;
     }
@@ -269,7 +271,7 @@
       font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: #888;
+      color: var(--text-muted);
       margin-top: 0.25rem;
     }
     .photo-strip {
@@ -281,13 +283,13 @@
       aspect-ratio: 1;
       border-radius: 4px;
       overflow: hidden;
-      border: 1px solid #1a1a1a;
-      background: #111;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
       display: block;
       transition: border-color 0.2s, transform 0.15s;
     }
     .photo-thumb:hover {
-      border-color: #ff1a1a;
+      border-color: var(--accent);
       transform: scale(1.05);
     }
     .photo-thumb img {
@@ -300,7 +302,7 @@
       width: 100%;
       border-radius: 6px;
       background: #000;
-      border: 1px solid #222;
+      border: 1px solid var(--border);
       outline: none;
       display: block;
     }
@@ -308,8 +310,8 @@
       display: inline-block;
       font-size: 0.7rem;
       padding: 0.2rem 0.55rem;
-      background: #1a0000;
-      color: #ff1a1a;
+      background: var(--accent-soft);
+      color: var(--accent);
       border-radius: 3px;
       margin-right: 0.35rem;
       margin-bottom: 0.35rem;
@@ -337,18 +339,18 @@
       width: 140px;
       height: 140px;
       border-radius: 50%;
-      background: #111;
-      border: 2px solid #ff1a1a;
+      background: var(--surface-2);
+      border: 2px solid var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #ff1a1a;
+      color: var(--accent);
       font-size: 2.5rem;
       font-weight: 700;
     }
     .about-bio p {
       margin-bottom: 1rem;
-      color: #888;
+      color: var(--text-muted);
     }
     .skills-section { margin-top: 2rem; }
     .skill-group { margin-bottom: 1.2rem; }
@@ -356,16 +358,16 @@
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: #ff1a1a;
+      color: var(--accent);
       margin-bottom: 0.5rem;
     }
     .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .skill-tag {
       font-size: 0.75rem;
       padding: 0.3rem 0.65rem;
-      background: #111;
-      color: #999;
-      border: 1px solid #1a1a1a;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
       border-radius: 3px;
     }
 
@@ -381,19 +383,19 @@
       flex: 1;
       min-width: 120px;
       padding: 1.5rem;
-      background: #0a0a0a;
-      border: 1px solid #1a1a1a;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 6px;
     }
     .stat-num {
       display: block;
       font-size: 2rem;
       font-weight: 700;
-      color: #ff1a1a;
+      color: var(--accent);
     }
     .stat-label {
       font-size: 0.75rem;
-      color: #555;
+      color: var(--text-dim);
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
@@ -407,7 +409,7 @@
       top: 0;
       bottom: 0;
       width: 2px;
-      background: #1a1a1a;
+      background: var(--border);
     }
     .timeline-entry {
       position: relative;
@@ -421,7 +423,7 @@
       top: 0.35rem;
       width: 10px;
       height: 10px;
-      background: #ff1a1a;
+      background: var(--accent);
       border-radius: 50%;
       transform: translateX(-4px);
     }
@@ -429,19 +431,19 @@
       display: flex;
       gap: 1rem;
       font-size: 0.8rem;
-      color: #555;
+      color: var(--text-dim);
       margin-bottom: 0.25rem;
     }
     .timeline-role {
       font-size: 1.1rem;
-      color: #fff;
+      color: var(--heading);
       font-weight: 600;
       margin-bottom: 0.5rem;
     }
     .timeline-bullets {
       list-style: disc;
       padding-left: 1.2rem;
-      color: #777;
+      color: var(--text-muted);
       font-size: 0.85rem;
       margin-bottom: 0.75rem;
     }
@@ -459,7 +461,7 @@
     form { display: flex; flex-direction: column; gap: 1rem; }
     label {
       font-size: 0.8rem;
-      color: #666;
+      color: var(--text-dim);
       text-transform: uppercase;
       letter-spacing: 0.08em;
       margin-bottom: 0.25rem;
@@ -468,27 +470,27 @@
     input, textarea {
       width: 100%;
       padding: 0.75rem 1rem;
-      background: #0a0a0a;
-      border: 1px solid #1a1a1a;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 4px;
-      color: #ccc;
+      color: var(--text);
       font-family: inherit;
       font-size: 0.9rem;
       transition: border-color 0.2s;
     }
     input:focus, textarea:focus {
       outline: none;
-      border-color: #ff1a1a;
+      border-color: var(--accent);
     }
     textarea { resize: vertical; min-height: 120px; }
 
     .contact-info h3 {
-      color: #fff;
+      color: var(--heading);
       font-size: 1.2rem;
       margin-bottom: 0.75rem;
     }
     .contact-info p {
-      color: #666;
+      color: var(--text-dim);
       margin-bottom: 1.5rem;
     }
     .contact-item {
@@ -496,15 +498,15 @@
       align-items: center;
       gap: 0.75rem;
       padding: 0.6rem 0;
-      color: #888;
+      color: var(--text-muted);
       font-size: 0.9rem;
       transition: color 0.2s;
     }
-    .contact-item:hover { color: #ff1a1a; }
+    .contact-item:hover { color: var(--accent); }
     .contact-icon {
       width: 36px;
       height: 36px;
-      background: #111;
+      background: var(--surface-2);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -516,12 +518,12 @@
     footer {
       padding: 2rem 3rem;
       text-align: center;
-      border-top: 1px solid #111;
-      color: #333;
+      border-top: 1px solid var(--surface-2);
+      color: var(--text-faint);
       font-size: 0.8rem;
     }
-    footer a { color: #555; margin: 0 0.5rem; }
-    footer a:hover { color: #ff1a1a; }
+    footer a { color: var(--text-dim); margin: 0 0.5rem; }
+    footer a:hover { color: var(--accent); }
 
     /* ===== RESPONSIVE ===== */
     @media (max-width: 768px) {
@@ -757,17 +759,17 @@
 
         <!-- Highlight Badges -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 2.5rem;">
-          <div style="background: #0d0d0d; border: 1px solid #1f1f1f; border-left: 3px solid #ff1a1a; padding: 1rem 1.25rem; border-radius: 4px;">
-            <div style="font-size: 0.72rem; text-transform: uppercase; color: #ff1a1a; letter-spacing: 0.08em; margin-bottom: 0.25rem; font-weight: 600;">Certifications</div>
-            <div style="color: #fff; font-weight: 600; font-size: 0.95rem;">California ET Card (Pending) &bull; OSHA 10</div>
+          <div style="background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 1rem 1.25rem; border-radius: 4px;">
+            <div style="font-size: 0.72rem; text-transform: uppercase; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 0.25rem; font-weight: 600;">Certifications</div>
+            <div style="color: var(--heading); font-weight: 600; font-size: 0.95rem;">California ET Card (Pending) &bull; OSHA 10</div>
           </div>
-          <div style="background: #0d0d0d; border: 1px solid #1f1f1f; border-left: 3px solid #ff1a1a; padding: 1rem 1.25rem; border-radius: 4px;">
-            <div style="font-size: 0.72rem; text-transform: uppercase; color: #ff1a1a; letter-spacing: 0.08em; margin-bottom: 0.25rem; font-weight: 600;">Electrical Competencies</div>
-            <div style="color: #fff; font-weight: 600; font-size: 0.95rem;">EMT Bending &bull; Branch Circuits &bull; Panels</div>
+          <div style="background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 1rem 1.25rem; border-radius: 4px;">
+            <div style="font-size: 0.72rem; text-transform: uppercase; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 0.25rem; font-weight: 600;">Electrical Competencies</div>
+            <div style="color: var(--heading); font-weight: 600; font-size: 0.95rem;">EMT Bending &bull; Branch Circuits &bull; Panels</div>
           </div>
-          <div style="background: #0d0d0d; border: 1px solid #1f1f1f; border-left: 3px solid #ff1a1a; padding: 1rem 1.25rem; border-radius: 4px;">
-            <div style="font-size: 0.72rem; text-transform: uppercase; color: #ff1a1a; letter-spacing: 0.08em; margin-bottom: 0.25rem; font-weight: 600;">Languages &amp; Background</div>
-            <div style="color: #fff; font-weight: 600; font-size: 0.95rem;">Bilingual (English / Spanish) &bull; CS Studies</div>
+          <div style="background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); padding: 1rem 1.25rem; border-radius: 4px;">
+            <div style="font-size: 0.72rem; text-transform: uppercase; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 0.25rem; font-weight: 600;">Languages &amp; Background</div>
+            <div style="color: var(--heading); font-weight: 600; font-size: 0.95rem;">Bilingual (English / Spanish) &bull; CS Studies</div>
           </div>
         </div>
 
@@ -930,7 +932,7 @@
     <a href="#about">About</a>
     <a href="#resume">Resume</a>
     <a href="#contact">Contact</a>
-    <p style="margin-top: 0.75rem; color: #444; font-size: 0.75rem;">&copy; Derek Vorthmann &bull; Cupertino, CA</p>
+    <p style="margin-top: 0.75rem; color: var(--text-faint); font-size: 0.75rem;">&copy; Derek Vorthmann &bull; Cupertino, CA</p>
   </footer>
 
 </body>
